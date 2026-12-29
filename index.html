@@ -40,6 +40,20 @@
             height: 240px;
         }
 
+        #led {
+            position: absolute;
+            left: 235px;
+            top: 76px;
+            width: 25px;
+            height: 14px;
+            border-radius: 7px;
+        }
+
+        #led.on {
+            background-color: #40ff40;
+            box-shadow: 0 0 12px 3px #40ff40;
+        }
+
         .device div {
             position: absolute;
             left: 134px;
@@ -76,6 +90,7 @@
 <body>
     <div class="device">
         <img src="device.png">
+        <span id="led"></span>
         <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
         <div id="key-power"></div>
         <div id="key-up"></div>
@@ -99,6 +114,11 @@
                 return canvas;
             })(),
         };
+
+        // The simulator shows the pulse LED in the window title
+        new MutationObserver(() => {
+            document.getElementById('led').classList.toggle('on', document.title.includes('\u{1f7e2}'));
+        }).observe(document.querySelector('title'), { childList: true });
 
         function dispatchKeyEvent(type, key, keyCode) {
             event = new KeyboardEvent(type, {
